@@ -1,0 +1,34 @@
+MIT License
+
+Copyright (c) 2026 董昱航 (Dong Yuhang)
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+--------------------------------------------------------------------------
+
+附加说明（Additional Notice）:
+
+本许可证仅覆盖本仓库中的代码（index.html 等源文件）。
+页面中的文字内容、图片素材、设计稿及项目成果（含游戏《402》画面、
+UE5 渲染成片、赛车网页视觉）为作者个人作品，版权归原作者所有，
+未经作者书面许可，不得复制、转载或用于其他用途。
+
+This license covers the code only. All artworks, images, texts and design
+works in this repository are the property of the author and may not be
+reproduced without permission.
