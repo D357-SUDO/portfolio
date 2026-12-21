@@ -1,301 +1,176 @@
 <!DOCTYPE html>
-<html lang="zh-CN" data-page-node-id="YCPftRE4gj2BKEDRQeG5Uh">
-<head data-page-node-id="Pj5dor75TVsDmCTPrr9dCf">
-<meta charset="UTF-8" data-page-node-id="DPem8H2FglzhpMXHLPXlAR">
-<meta name="viewport" content="width=device-width, initial-scale=1.0" data-page-node-id="Hf3h52VkkBJMB3zBo2rCAr">
-<title>董昱航 · 数字体验设计作品集 — 西安欧亚学院 · 数字媒体艺术</title>
-<meta name="description" content="数字体验设计作品集：恐怖游戏《402》、UE5 3D 产品展示、赛车网页 Centenario。" data-page-node-id="RPMGYPfnugrr1gVnJPKaie">
+<html lang="zh-CN" data-page-node-id="W791PzLAAF9FuQsaCbO64P">
+<head data-page-node-id="R7GOT7mcJF2cR2bA3bJ8hL">
+<meta charset="UTF-8" data-page-node-id="YhiaRDN46OvD5SbEPLAGLc">
+<meta name="viewport" content="width=device-width, initial-scale=1.0" data-page-node-id="c4T4x03bIA6UiMUjnZVp7k">
+<title>董昱航 · 数字体验设计作品集 2.0 — 西安欧亚学院 · 数字媒体艺术</title>
+<meta name="description" content="数字体验设计作品集 2.0：后室 9547（Godot 4 恐怖解谜）、UE5 3D 空间展示、赛车网页 Centenario。" data-page-node-id="o8u4ZBG8Yvjey3r55j6Jls">
 <style>
   :root{
-    --bg:#0a0a0a;
-    --bg-2:#101010;
-    --panel:#141414;
-    --line:#232323;
-    --line-soft:#1b1b1b;
-    --txt:#f2f2f2;
-    --txt-2:#b9b9b9;
-    --txt-3:#777;
+    --bg:#0a0a0a; --bg-2:#101010; --panel:#141414;
+    --line:#232323; --line-soft:#1b1b1b;
+    --txt:#f2f2f2; --txt-2:#b9b9b9; --txt-3:#777;
     --accent:#c8102e;
-    --mono:"Cascadia Mono","JetBrains Mono",Consolas,ui-monospace,"SFMono-Regular",Menlo,monospace;
-    --sans:"PingFang SC","Microsoft YaHei","Noto Sans SC",system-ui,-apple-system,"Segoe UI",sans-serif;
+    --mono:"Cascadia Mono","JetBrains Mono",Consolas,ui-monospace,Menlo,monospace;
+    --sans:"PingFang SC","Microsoft YaHei","Noto Sans SC",system-ui,"Segoe UI",sans-serif;
   }
   *{margin:0;padding:0;box-sizing:border-box}
   html{scroll-behavior:smooth}
-  body{
-    background:var(--bg);
-    color:var(--txt);
-    font-family:var(--sans);
-    font-size:16px;
-    line-height:1.75;
-    -webkit-font-smoothing:antialiased;
-    overflow-x:hidden;
-  }
+  body{background:var(--bg);color:var(--txt);font-family:var(--sans);font-size:16px;line-height:1.75;-webkit-font-smoothing:antialiased;overflow-x:hidden}
   ::selection{background:var(--txt);color:var(--bg)}
   img{display:block;max-width:100%}
   a{color:inherit;text-decoration:none}
 
-  /* ---------- film grain ---------- */
-  .grain{
-    position:fixed;inset:-50%;z-index:99;pointer-events:none;opacity:.05;
+  .grain{position:fixed;inset:-50%;z-index:99;pointer-events:none;opacity:.05;
     background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-    animation:grain 8s steps(10) infinite;
-  }
-  @keyframes grain{
-    0%,100%{transform:translate(0,0)} 10%{transform:translate(-5%,-8%)}
-    30%{transform:translate(3%,-6%)} 50%{transform:translate(-7%,4%)}
-    70%{transform:translate(6%,7%)} 90%{transform:translate(-4%,3%)}
-  }
+    animation:grain 8s steps(10) infinite}
+  @keyframes grain{0%,100%{transform:translate(0,0)}10%{transform:translate(-5%,-8%)}30%{transform:translate(3%,-6%)}50%{transform:translate(-7%,4%)}70%{transform:translate(6%,7%)}90%{transform:translate(-4%,3%)}}
 
-  /* ---------- progress ---------- */
   #progress{position:fixed;top:0;left:0;height:2px;width:0;background:var(--accent);z-index:120}
 
-  /* ---------- nav ---------- */
-  nav{
-    position:fixed;top:0;left:0;right:0;z-index:100;
-    display:flex;justify-content:space-between;align-items:center;
-    padding:18px clamp(20px,4vw,56px);
-    background:rgba(10,10,10,.72);
-    backdrop-filter:blur(14px);
-    -webkit-backdrop-filter:blur(14px);
-    border-bottom:1px solid var(--line-soft);
-  }
-  .brand{font-family:var(--mono);font-size:12px;letter-spacing:.28em;color:var(--txt)}
+  nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;justify-content:space-between;align-items:center;
+    padding:18px clamp(20px,4vw,56px);background:rgba(10,10,10,.72);backdrop-filter:blur(14px);border-bottom:1px solid var(--line-soft)}
+  .brand{font-family:var(--mono);font-size:12px;letter-spacing:.28em}
   .brand em{font-style:normal;color:var(--txt-3)}
   .nav-links{display:flex;gap:clamp(18px,3vw,44px)}
-  .nav-links a{
-    font-family:var(--mono);font-size:12px;letter-spacing:.22em;color:var(--txt-2);
-    transition:color .3s;position:relative;white-space:nowrap;
-  }
+  .nav-links a{font-family:var(--mono);font-size:12px;letter-spacing:.22em;color:var(--txt-2);transition:color .3s;white-space:nowrap}
   .nav-links a:hover{color:var(--txt)}
   .nav-links a i{font-style:normal;color:var(--txt-3);margin-right:6px}
 
-  /* ---------- layout ---------- */
   .wrap{max-width:1280px;margin:0 auto;padding:0 clamp(20px,4vw,56px)}
   section{scroll-margin-top:80px}
-
-  .kicker{
-    font-family:var(--mono);font-size:12px;letter-spacing:.34em;
-    color:var(--txt-3);text-transform:uppercase;
-    display:flex;align-items:center;gap:16px;
-  }
+  .kicker{font-family:var(--mono);font-size:12px;letter-spacing:.34em;color:var(--txt-3);text-transform:uppercase;display:flex;align-items:center;gap:16px}
   .kicker::before{content:"";width:34px;height:1px;background:var(--txt-3)}
 
-  /* ---------- hero ---------- */
-  .hero{
-    min-height:100svh;
-    display:flex;flex-direction:column;justify-content:center;
-    position:relative;padding-top:120px;padding-bottom:60px;
-  }
-  .ghost{
-    position:absolute;inset:0;display:flex;align-items:center;overflow:hidden;
-    pointer-events:none;z-index:0;
-  }
-  .ghost span{
-    font-family:var(--mono);font-weight:700;
-    font-size:clamp(120px,22vw,340px);line-height:1;white-space:nowrap;
-    color:transparent;-webkit-text-stroke:1px #1e1e1e;
-    letter-spacing:.04em;user-select:none;
-    transform:translateY(-6%);
-  }
+  /* hero */
+  .hero{min-height:100svh;display:flex;flex-direction:column;justify-content:center;position:relative;padding-top:120px;padding-bottom:60px}
+  .ghost{position:absolute;inset:0;display:flex;align-items:center;overflow:hidden;pointer-events:none;z-index:0}
+  .ghost span{font-family:var(--mono);font-weight:700;font-size:clamp(120px,22vw,340px);line-height:1;white-space:nowrap;
+    color:transparent;-webkit-text-stroke:1px #1e1e1e;letter-spacing:.04em;user-select:none;transform:translateY(-6%)}
   .hero-inner{position:relative;z-index:1}
   .hero .kicker{margin-bottom:34px}
   .hero .kicker::before{background:var(--accent)}
-  .hero h1{
-    font-size:clamp(44px,8.4vw,118px);
-    line-height:1.12;font-weight:700;letter-spacing:.01em;
-  }
-  .hero h1 .thin{
-    display:block;font-family:var(--mono);font-weight:400;
-    font-size:clamp(13px,1.5vw,19px);letter-spacing:.24em;color:var(--txt-2);
-    margin-top:26px;
-  }
+  .hero h1{font-size:clamp(44px,8.4vw,118px);line-height:1.12;font-weight:700}
+  .hero h1 .thin{display:block;font-family:var(--mono);font-weight:400;font-size:clamp(13px,1.5vw,19px);letter-spacing:.24em;color:var(--txt-2);margin-top:26px}
   .hero h1 .thin i{font-style:normal;color:var(--accent);margin-right:14px}
-  .hero-sub{
-    margin-top:36px;display:flex;flex-wrap:wrap;gap:10px 0;align-items:center;
-    font-family:var(--mono);font-size:13px;letter-spacing:.24em;color:var(--txt-2);
-  }
+  .hero-sub{margin-top:36px;display:flex;flex-wrap:wrap;font-family:var(--mono);font-size:13px;letter-spacing:.24em;color:var(--txt-2)}
   .hero-sub .dot{margin:0 18px;color:var(--txt-3)}
-  .hero-meta{
-    margin-top:52px;padding-top:26px;border-top:1px solid var(--line);
-    display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;
-  }
+  .hero-meta{margin-top:52px;padding-top:26px;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap}
   .hero-meta .meta{font-size:13px;color:var(--txt-2);letter-spacing:.08em}
   .hero-meta .meta b{color:var(--txt);font-weight:600;margin-right:14px}
-  .hero-meta .meta b:not(:first-child){margin-left:34px}
-  .scroll-cue{
-    font-family:var(--mono);font-size:12px;letter-spacing:.3em;color:var(--txt-3);
-    display:flex;align-items:center;gap:14px;white-space:nowrap;
-  }
-  .scroll-cue::after{
-    content:"";display:inline-block;width:64px;height:1px;background:var(--txt-3);
-    animation:cue 2.2s ease-in-out infinite;transform-origin:left;
-  }
+  .hero-meta .meta b:not(:first-child){margin-left:30px}
+  .scroll-cue{font-family:var(--mono);font-size:12px;letter-spacing:.3em;color:var(--txt-3);display:flex;align-items:center;gap:14px;white-space:nowrap}
+  .scroll-cue::after{content:"";display:inline-block;width:64px;height:1px;background:var(--txt-3);animation:cue 2.2s ease-in-out infinite;transform-origin:left}
   @keyframes cue{0%{transform:scaleX(.2);opacity:.3}50%{transform:scaleX(1);opacity:1}100%{transform:scaleX(.2);opacity:.3}}
 
-  /* ---------- works head ---------- */
+  /* works */
   .works-head{padding:120px 0 60px;display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap}
   .works-head h2{font-size:clamp(34px,4.6vw,60px);font-weight:700;line-height:1.2;margin-top:22px}
   .works-head .count{font-family:var(--mono);font-size:12px;letter-spacing:.3em;color:var(--txt-3);text-align:right;line-height:2.2}
-
-  /* ---------- project ---------- */
   .project{padding:70px 0 110px;border-top:1px solid var(--line)}
   .p-top{display:flex;align-items:baseline;gap:clamp(16px,3vw,40px);flex-wrap:wrap;margin-bottom:14px}
-  .p-num{
-    font-family:var(--mono);font-size:clamp(52px,7vw,96px);font-weight:700;
-    color:transparent;-webkit-text-stroke:1px #3a3a3a;line-height:1;
-  }
+  .p-num{font-family:var(--mono);font-size:clamp(52px,7vw,96px);font-weight:700;color:transparent;-webkit-text-stroke:1px #3a3a3a;line-height:1;transition:-webkit-text-stroke-color .45s}
+  .project:hover .p-num{-webkit-text-stroke-color:var(--accent)}
   .p-title h3{font-size:clamp(26px,3.4vw,44px);font-weight:700;line-height:1.25}
   .p-title .role{font-family:var(--mono);font-size:12px;letter-spacing:.26em;color:var(--txt-3);display:block;margin-top:10px;text-transform:uppercase}
-  .p-main{
-    display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);
-    gap:clamp(24px,4vw,64px);align-items:end;margin-bottom:44px;
-  }
+  .p-main{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,4vw,64px);align-items:end;margin-bottom:44px}
   .p-desc{color:var(--txt-2);font-size:15px;max-width:52ch}
   .p-desc .lead{color:var(--txt)}
   .tags{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
-  .tags span{
-    font-family:var(--mono);font-size:11.5px;letter-spacing:.14em;color:var(--txt-2);
-    border:1px solid var(--line);padding:7px 14px;border-radius:999px;white-space:nowrap;
-  }
-
-  /* ---------- role / tools / focus ---------- */
-  .p-meta{
-    display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
-    gap:20px clamp(20px,3vw,48px);margin:0 0 46px;
-    border-top:1px solid var(--line-soft);padding-top:24px;
-  }
-  .p-meta dt{
-    font-family:var(--mono);font-size:10.5px;letter-spacing:.28em;
-    color:var(--txt-3);text-transform:uppercase;margin-bottom:10px;
-  }
+  .tags span{font-family:var(--mono);font-size:11.5px;letter-spacing:.14em;color:var(--txt-2);border:1px solid var(--line);padding:7px 14px;border-radius:999px;white-space:nowrap}
+  .p-meta{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px clamp(20px,3vw,48px);margin:0 0 46px;border-top:1px solid var(--line-soft);padding-top:24px}
+  .p-meta dt{font-family:var(--mono);font-size:10.5px;letter-spacing:.28em;color:var(--txt-3);text-transform:uppercase;margin-bottom:10px}
   .p-meta dd{font-size:13.5px;color:var(--txt-2);line-height:1.75}
-  .p-num{transition:-webkit-text-stroke-color .45s ease,color .45s ease}
-  .project:hover .p-num{-webkit-text-stroke-color:var(--accent)}
+  .p-flow{
+    display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
+    gap:26px clamp(20px,3vw,48px);margin:-16px 0 46px;
+  }
+  .p-flow > div{border-left:2px solid var(--line);padding-left:16px}
+  .p-flow > div:hover{border-left-color:var(--accent)}
+  .p-flow dt{
+    font-family:var(--mono);font-size:10.5px;letter-spacing:.28em;
+    color:var(--txt-3);text-transform:uppercase;margin-bottom:8px;
+  }
+  .p-flow dd{font-size:13px;color:var(--txt-2);line-height:1.8}
 
-  /* ---------- gallery ---------- */
-  .ph{
-    position:relative;overflow:hidden;background:var(--panel);
-    border:1px solid var(--line-soft);cursor:zoom-in;
-  }
-  .ph img{
-    width:100%;height:100%;object-fit:cover;
-    transition:transform 1s cubic-bezier(.2,.7,.2,1),opacity .6s;
-    opacity:.92;
-  }
+  .ph{position:relative;overflow:hidden;background:var(--panel);border:1px solid var(--line-soft);cursor:zoom-in}
+  .ph img{width:100%;height:100%;object-fit:cover;transition:transform 1s cubic-bezier(.2,.7,.2,1),opacity .6s;opacity:.92}
   .ph:hover img{transform:scale(1.035);opacity:1}
-  .ph .cap{
-    position:absolute;left:0;bottom:0;right:0;
-    padding:10px 16px;font-family:var(--mono);font-size:11px;letter-spacing:.2em;
-    color:var(--txt-2);background:linear-gradient(transparent,rgba(0,0,0,.72));
-    opacity:0;transition:opacity .4s;pointer-events:none;
-  }
+  .ph .cap{position:absolute;left:0;bottom:0;right:0;padding:10px 16px;font-family:var(--mono);font-size:11px;letter-spacing:.2em;color:var(--txt-2);
+    background:linear-gradient(transparent,rgba(0,0,0,.72));opacity:0;transition:opacity .4s;pointer-events:none}
   .ph:hover .cap{opacity:1}
   .g-cover{aspect-ratio:16/9;margin-bottom:14px}
   .g-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:14px}
   .g-grid .ph{aspect-ratio:16/10}
-  .span4{grid-column:span 4}
-  .span2{grid-column:span 2}
-  .span3{grid-column:span 3}
+  .span4{grid-column:span 4}.span2{grid-column:span 2}.span3{grid-column:span 3}
 
-  .steps{counter-reset:step}
-  .step-tag{
-    font-family:var(--mono);font-size:11px;letter-spacing:.24em;color:var(--txt-3);
-    margin-bottom:10px;display:block;
-  }
-  .step-tag b{color:var(--txt);font-weight:600}
-
-  /* ---------- about ---------- */
+  /* about */
   .about{border-top:1px solid var(--line);padding:120px 0 100px}
   .about h2{font-size:clamp(34px,4.6vw,60px);font-weight:700;margin:22px 0 34px}
   .about-lead{max-width:64ch;color:var(--txt-2);font-size:16.5px;line-height:1.95;margin-bottom:64px}
-  .about-lead b{color:var(--txt);font-weight:600}
+  .about-lead b{color:var(--txt)}
   .about-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(20px,3vw,44px)}
-  .card{
-    border:1px solid var(--line);background:var(--panel);
-    padding:clamp(24px,3vw,40px);min-height:100%;
-  }
+  .card{border:1px solid var(--line);background:var(--panel);padding:clamp(24px,3vw,40px)}
   .card .kicker{margin-bottom:30px}
   .edu-school{font-size:clamp(20px,2vw,26px);font-weight:700;line-height:1.5}
   .edu-time{font-family:var(--mono);font-size:12.5px;letter-spacing:.18em;color:var(--txt-3);margin:14px 0 22px}
   .edu-note{font-size:13.5px;color:var(--txt-2)}
   .skill-group{margin-bottom:26px}
   .skill-group:last-child{margin-bottom:0}
-  .skill-group h4{
-    font-family:var(--mono);font-size:11px;letter-spacing:.3em;color:var(--txt-3);
-    text-transform:uppercase;margin-bottom:14px;font-weight:400;
-  }
+  .skill-group h4{font-family:var(--mono);font-size:11px;letter-spacing:.3em;color:var(--txt-3);text-transform:uppercase;margin-bottom:14px;font-weight:400}
   .chips{display:flex;flex-wrap:wrap;gap:8px}
-  .chips span{
-    font-size:12.5px;color:var(--txt);border:1px solid #2e2e2e;
-    padding:6px 13px;border-radius:999px;letter-spacing:.05em;background:#181818;
-  }
+  .chips span{font-size:12.5px;color:var(--txt);border:1px solid #2e2e2e;padding:6px 13px;border-radius:999px;letter-spacing:.05em;background:#181818}
   .awards{list-style:none}
-  .awards li{
-    display:flex;gap:20px;align-items:baseline;
-    padding:20px 0;border-bottom:1px solid var(--line-soft);
-  }
+  .awards li{display:flex;gap:20px;align-items:baseline;padding:20px 0;border-bottom:1px solid var(--line-soft)}
   .awards li:first-child{padding-top:6px}
   .awards li:last-child{border-bottom:0}
   .awards .no{font-family:var(--mono);font-size:12px;color:var(--txt-3);letter-spacing:.2em}
-  .awards .name{font-size:15px;font-weight:600;letter-spacing:.02em}
+  .awards .name{font-size:15px;font-weight:600}
   .awards .prize{color:var(--txt-2);font-weight:400;margin-left:10px;font-size:14px}
 
-  /* ---------- footer ---------- */
+  /* footer */
   footer{border-top:1px solid var(--line);background:var(--bg-2)}
   .contact{padding:110px 0 60px}
   .contact h2{font-size:clamp(40px,6.5vw,88px);font-weight:700;line-height:1.15;margin:24px 0 22px}
   .ty-line{font-family:var(--mono);font-size:12.5px;letter-spacing:.24em;color:var(--txt-3);margin-bottom:62px}
-  .contact-grid{
-    display:grid;grid-template-columns:repeat(2,1fr);
-    border-top:1px solid var(--line);
-  }
-  .contact-cell{
-    padding:34px 26px 90px;border-right:1px solid var(--line);
-  }
+  .contact-grid{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line)}
+  .contact-cell{padding:34px 26px 90px;border-right:1px solid var(--line)}
   .contact-cell:last-child{border-right:0}
   .contact-cell .k{font-family:var(--mono);font-size:11px;letter-spacing:.3em;color:var(--txt-3);text-transform:uppercase;display:block;margin-bottom:16px}
-  .contact-cell .v{font-size:15px;letter-spacing:.04em;color:var(--txt)}
+  .contact-cell .v{font-size:15px;letter-spacing:.04em}
   .contact-cell a.v:hover{text-decoration:underline;text-decoration-color:var(--accent);text-underline-offset:6px}
-  .colophon{
-    border-top:1px solid var(--line-soft);
-    padding:26px 0 34px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
-    font-family:var(--mono);font-size:11px;letter-spacing:.22em;color:var(--txt-3);
-  }
+  .colophon{border-top:1px solid var(--line-soft);padding:26px 0 34px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
+    font-family:var(--mono);font-size:11px;letter-spacing:.22em;color:var(--txt-3)}
 
-  /* ---------- lightbox ---------- */
-  .lb{
-    position:fixed;inset:0;z-index:200;background:rgba(5,5,5,.94);
-    display:flex;align-items:center;justify-content:center;flex-direction:column;
-    opacity:0;pointer-events:none;transition:opacity .35s;
-    padding:5vh 5vw;
-  }
+  /* lightbox */
+  .lb{position:fixed;inset:0;z-index:200;background:rgba(5,5,5,.94);display:flex;align-items:center;justify-content:center;flex-direction:column;
+    opacity:0;pointer-events:none;transition:opacity .35s;padding:5vh 5vw}
   .lb.on{opacity:1;pointer-events:auto}
   .lb img{max-width:92vw;max-height:82vh;object-fit:contain;border:1px solid var(--line)}
   .lb .lb-cap{margin-top:18px;font-family:var(--mono);font-size:12px;letter-spacing:.24em;color:var(--txt-2)}
-  .lb .lb-close{
-    position:absolute;top:22px;right:30px;font-family:var(--mono);font-size:13px;
-    letter-spacing:.3em;color:var(--txt-2);cursor:pointer;background:none;border:none;
-  }
+  .lb .lb-close{position:absolute;top:22px;right:30px;font-family:var(--mono);font-size:13px;letter-spacing:.3em;color:var(--txt-2);cursor:pointer;background:none;border:none}
   .lb .lb-close:hover{color:var(--txt)}
 
-  /* ---------- reveal ---------- */
   .reveal{opacity:0;transform:translateY(34px);transition:opacity .9s cubic-bezier(.2,.65,.2,1),transform .9s cubic-bezier(.2,.65,.2,1)}
   .reveal.in{opacity:1;transform:none}
   .d1{transition-delay:.08s}.d2{transition-delay:.16s}.d3{transition-delay:.24s}.d4{transition-delay:.32s}
 
-  /* ---------- responsive ---------- */
+  @media (max-width:1100px){
+    .p-flow{grid-template-columns:repeat(2,minmax(0,1fr))}
+  }
   @media (max-width:960px){
     .about-grid{grid-template-columns:1fr}
     .p-main{grid-template-columns:1fr;align-items:start}
     .contact-grid{grid-template-columns:1fr}
     .contact-cell{border-right:0;border-bottom:1px solid var(--line-soft);padding-bottom:34px}
     .contact-cell:last-child{border-bottom:0}
-    .span4,.span2{grid-column:span 6}
-    .span3{grid-column:span 6}
+    .span4,.span2,.span3{grid-column:span 6}
     .works-head .count{display:none}
     .p-meta{grid-template-columns:1fr 1fr}
   }
   @media (max-width:640px){
+    .p-flow{grid-template-columns:1fr}
+    .p-flow > div{border-left:0;border-top:1px solid var(--line);padding-left:0;padding-top:12px}
     .p-meta{grid-template-columns:1fr}
     .nav-links{gap:16px}
     .nav-links a{font-size:11px;letter-spacing:.16em}
@@ -309,311 +184,306 @@
   }
 </style>
 </head>
-<body data-page-node-id="ew2AMlBpQ1AouVEUEC1Zba">
+<body data-page-node-id="BbgZRxGshYNzokHhpCO52f">
 
-<div class="grain" data-page-node-id="W735TiigAtVCj9QuJlrkSO"></div>
-<div id="progress" data-page-node-id="vlzinyYRcFb4g8MhC4Ntir"></div>
+<div class="grain" data-page-node-id="bOlxKOfPrHspPPULOFIOnE"></div>
+<div id="progress" data-page-node-id="scXZF5ASdHqYdra4Ywzpci"></div>
 
-<nav data-page-node-id="XPVhmEWpdgvAW4JDF3PWtV">
-  <a class="brand" href="#top" data-page-node-id="QaXb6nHAl1GkDEFC2KyIFD">董昱航 <em data-page-node-id="9fLDVweALsjzcO0fbXPjXc">/ PORTFOLIO</em></a>
-  <div class="nav-links" data-page-node-id="Q6Ibiu6S2tIBidt0Z890EL">
-    <a class="hide-sm" href="#work-01" data-page-node-id="4uVLdAuXQ6k6xztetWSzg1"><i data-page-node-id="hvZAyM6IlOqibA6R3uAR7K">01</i>游戏</a>
-    <a class="hide-sm" href="#work-02" data-page-node-id="2QTKvWKxUC85e7ZBL8O2Ph"><i data-page-node-id="Qbw0OCf6wPethjZ9smBeOd">02</i>3D 空间</a>
-    <a class="hide-sm" href="#work-03" data-page-node-id="QL7ivgV4FJJ7FESx2Bo07R"><i data-page-node-id="NmI1xy2DbeLnqaouykBM6A">03</i>网页</a>
-    <a href="#about" data-page-node-id="mGM80Cc4okMBKU0XJEX9do">关于</a>
-    <a href="#contact" data-page-node-id="ttmhDVIHzp420P1sqt6saM">联系</a>
+<nav data-page-node-id="jt247Wt7Ga5nT9av4WjkKK">
+  <a class="brand" href="#top" data-page-node-id="AvDIAN6qICcOGn7HQEniBJ">董昱航 <em data-page-node-id="ZZWDYau6tIB7olBKNl9HFA">/ PORTFOLIO 2.0</em></a>
+  <div class="nav-links" data-page-node-id="yPezomSheD1HwUDfTvFruv">
+    <a class="hide-sm" href="#work-01" data-page-node-id="dXFBEQ3UZuaD0oZdixBIAr"><i data-page-node-id="z0AKbb5R8XcEtlxEU7nQ7r">01</i>游戏</a>
+    <a class="hide-sm" href="#work-02" data-page-node-id="Zc58IyZHGoYVzkKzly4I52"><i data-page-node-id="qtETb9cxKKyRauhx5dV9UZ">02</i>3D 空间</a>
+    <a class="hide-sm" href="#work-03" data-page-node-id="HAGOaEyt0Qma0FbHRiEv3j"><i data-page-node-id="7vFNNkIB9J414AjCmhEZTH">03</i>网页</a>
+    <a href="#about" data-page-node-id="VoETKVvMplw5Z4CLU0LQAW">关于</a>
+    <a href="#contact" data-page-node-id="YP7cOAswb8DMdFQsbvU2qx">联系</a>
   </div>
 </nav>
 
 <!-- ================= HERO ================= -->
-<header class="hero wrap" id="top" data-page-node-id="bLlZ7SDGAWBiHWAmnJnnkb">
-  <div class="ghost" data-page-node-id="n1TUn4rF9sw7oclAGRcwXz"><span data-page-node-id="g96dwrCOteUmqu3HFCQwH4">PORTFOLIO&nbsp;PORTFOLIO</span></div>
-  <div class="hero-inner" data-page-node-id="0moX9l1WgCoYU8ZY5TwPLf">
-    <p class="kicker reveal" data-page-node-id="ywR0CFsehDFfQEGuvrdiHx">PORTFOLIO · 数字媒体艺术</p>
-    <h1 class="reveal d1" data-page-node-id="8E8F4qhvH6nS0f0Z7RJFUJ">数字体验设计<span class="thin" data-page-node-id="iuUeitS4y0o9eTcYIs20YS"><i data-page-node-id="LMnSNuTlUOk078Cp8V7lbs">/</i>DIGITAL EXPERIENCE</span></h1>
-    <div class="hero-sub reveal d2" data-page-node-id="U4pIOMBUtpW7aGfgkKRPDl">
-      <span data-page-node-id="gFeDv4LbeCnlSeZz5SX6J0">3D</span><span class="dot" data-page-node-id="yqoBf8MZuZftW9Wk2dHdcK">/</span>
-      <span data-page-node-id="7X6CLEOkmp9Zp6rkI9jE44">INTERACTION</span><span class="dot" data-page-node-id="dG2lmvHr3fLfALFAeGAH0h">/</span>
-      <span data-page-node-id="YvyCwCDQWTf6xSDOJeqyB2">GAME</span>
+<header class="hero wrap" id="top" data-page-node-id="ZwwOblQPdb3JCouyBde6Op">
+  <div class="ghost" data-page-node-id="CBYYCQHwyjFyca7xIw2VBB"><span data-page-node-id="BLJVPWd3l6dnFMD2ZFcZaR">PORTFOLIO&nbsp;PORTFOLIO</span></div>
+  <div class="hero-inner" data-page-node-id="cTe58eMdZhKjnz5OZgGSBj">
+    <p class="kicker reveal" data-page-node-id="HG4cuNvCL8mMAU548Oaq3G">PORTFOLIO · 数字媒体艺术</p>
+    <h1 class="reveal d1" data-page-node-id="Kc4525MAa4EOKFb6lOYEdj">数字体验设计<span class="thin" data-page-node-id="kGt54guu6gSLRFQ8FeYhUW"><i data-page-node-id="FjBtIFckSuWpFseHuMRJCn">/</i>DIGITAL EXPERIENCE DESIGN</span></h1>
+    <div class="hero-sub reveal d2" data-page-node-id="eXW78wFlxBeW2DczJCqGxA">
+      <span data-page-node-id="gOUXB1QB4BygqrJXNnZUoG">3D</span><span class="dot" data-page-node-id="4hbnnxyRLRuG1xy9JMtOw5">/</span>
+      <span data-page-node-id="rzbGhkK4FPBzui066gf05p">INTERACTION</span><span class="dot" data-page-node-id="ebpyuyN4nhtBSQgrI7nDar">/</span>
+      <span data-page-node-id="hSpfyXuTpYniDk0r1iQc1H">GAME</span><span class="dot" data-page-node-id="zxxGWoxYm3L2WU3BdwKgfX">/</span>
+      <span data-page-node-id="cKfyUqDvkZsBFQzkyr75AZ">WEB</span>
     </div>
-    <div class="hero-meta reveal d3" data-page-node-id="4JR0Oom0YgrsbHZVFTQwzb">
-      <p class="meta" data-page-node-id="9QZLVBgSzoI6NaiQoKTHBx"><b data-page-node-id="Z2HeoYJ2PjEDDkpUAI7Lko">姓名</b>董昱航<b>院校</b>西安欧亚学院 · 数字媒体艺术</p>
-      <p class="scroll-cue" data-page-node-id="68tnm3u29NWnsocXs3hAGt">向下浏览</p>
+    <div class="hero-meta reveal d3" data-page-node-id="hYbwmRIeCZxYw3SafBiHBh">
+      <p class="meta" data-page-node-id="byYKnTjY3c2ZKCENvjEgta"><b data-page-node-id="NwavsMHOZkfy6sNieDnQHb">姓名</b>董昱航<b data-page-node-id="IbLR6ZIdrSR3y9Ho4CD80S">院校</b>西安欧亚学院 · 数字媒体艺术<b data-page-node-id="tDTF1T9ejyuFCkrhFbnFw8">电话</b>18909172820<b data-page-node-id="OJUE80jqerfAMZ5imFx0Kz">邮箱</b>1650156979@qq.com</p>
+      <p class="scroll-cue" data-page-node-id="RvPspwOE6JlpHVZl7835cN">向下浏览</p>
     </div>
   </div>
 </header>
 
 <!-- ================= WORKS ================= -->
-<main class="wrap" id="works" data-page-node-id="4PxP6wVzaaaxO34lIYSHkG">
-  <div class="works-head" data-page-node-id="nBawhAj59yTzIC52MbBDsI">
-    <div data-page-node-id="PkAmn4zCTGsMn7zljCSJVz">
-      <p class="kicker reveal" data-page-node-id="GmnTIlfuxGkpHuqchJLtyW">SELECTED WORKS / 作品</p>
-      <h2 class="reveal d1" data-page-node-id="qa9L8t6h5lPiqIuYt658ZZ">三个媒介，<br data-page-node-id="gBjRgNbBK4uIo7U10PyYkx">一种统一的体验语言。</h2>
+<main class="wrap" id="works" data-page-node-id="x06tOfqKoEGRqljNbkUfy8">
+  <div class="works-head" data-page-node-id="AENQNcXwxO2trlo7hSWfhq">
+    <div data-page-node-id="K7EwforkjfUbLgKxwRkjEL">
+      <p class="kicker reveal" data-page-node-id="eEwHNBBXMPWu8zMcZpOSp3">SELECTED WORKS / 作品</p>
+      <h2 class="reveal d1" data-page-node-id="34q2hbZLHw7rhxu699cWez">三个媒介，<br data-page-node-id="bedFEQ29Kp9qcKw7Ud311m">一种统一的体验语言。</h2>
     </div>
-    <p class="count reveal d2" data-page-node-id="cBIyXyIyMdSInBaZwAWQ3w">01 — 03<br data-page-node-id="IV5HxXAwf01V3TPaxaevLE">极简 / 电影感<br data-page-node-id="QHYp1MEaNJDKegcdPxhJXs">大图 · 大标题 · 少量文字</p>
+    <p class="count reveal d2" data-page-node-id="d2hM4ladF9RH9GnqeWNtGT">01 — 03<br data-page-node-id="lI1H5rxBFFVKCHdfbX4acE">极简 / 电影感<br data-page-node-id="Am4Lu8JaEcXFgsEBfyuRoQ">大图 · 大标题 · 少量文字</p>
   </div>
 
   <!-- ========== 01 GAME ========== -->
-  <section class="project" id="work-01" data-page-node-id="N9vkb2eZsA0MTsQb11hpQG">
-    <div class="p-top reveal" data-page-node-id="2bO9PfU8qLscCIeIDiENiV">
-      <div class="p-num" data-page-node-id="x6xNWWu1c1wstsjZRYIjuZ">01</div>
-      <div class="p-title" data-page-node-id="c4ZssVDlGtJAApeqnasN9Q">
-        <h3 data-page-node-id="xD53JTyH4CjXu8e5qNPBdJ">恐怖游戏《402》</h3>
-        <span class="role" data-page-node-id="c9xkL6spyMEE1c6mYWodcQ">Cinematic Horror Experience</span>
+  <section class="project" id="work-01" data-page-node-id="aEgPVrhPR5Y5cYi8FPIlCf">
+    <div class="p-top reveal" data-page-node-id="6oEad8buVNUbQAGZZ2BuBj">
+      <div class="p-num" data-page-node-id="KdzmgpH3TEmWFxgaiTpc4u">01</div>
+      <div class="p-title" data-page-node-id="s1POVunpBMMfT4qXrDD9yD">
+        <h3 data-page-node-id="Mc7AFUrxKS2tXYHoER6zOh">后室 9547</h3>
+        <span class="role" data-page-node-id="bohwNpvnTnl4syNpMhMkzE">Backrooms · Cinematic Horror Experience</span>
       </div>
     </div>
-    <div class="p-main" data-page-node-id="dWDQFG9YPng9FExeRCeTD8">
-      <p class="p-desc reveal d1" data-page-node-id="3Qzc35FHjYhceUUTValkR8">
-        <span class="lead" data-page-node-id="XHFQZH8EaEzQoX5qEsynFm">以 2009 年的一台老旧电脑为叙事入口：灵异论坛、调查档案、匿名邮件。</span>
-        玩家在绿光屏幕里逐条拼合「教学楼 402」的线索，走进雨夜、浓雾与红灯笼深处的古镇——界面即世界，每一次点击都在接近第 42 个人。
+    <div class="p-main" data-page-node-id="nQUkMdX15f99RsLop0xC05">
+      <p class="p-desc reveal d1" data-page-node-id="28Lqc9hlpXA4B3WGCERrac">
+        <span class="lead" data-page-node-id="HzGZS5ZmqvdbF8e0yB2Tbs">一款双层联动的后室题材恐怖解谜游戏：楼上池室与地下 B1 迷宫，靠水压互相锁死。</span>
+        楼上 3 个进水阀注满管网、B1 深处 3 台液压泵阀才推得动；六阀全开，整池水 6 秒退到池底，舱门通电、档案异常激活——两端 HUD 镜像互报进度，玩家必须在两层之间交替推进才能通关。
       </p>
-      <div class="tags reveal d2" data-page-node-id="6ojGP95EytFBRwUUAQCukR">
-        <span data-page-node-id="20FMh2QUlhCRSHaLNdjlgN">世界观</span><span data-page-node-id="CGadlD04zuCdqcRKqgV2hN">游戏画面</span><span data-page-node-id="efMd4gUZPK4XeJdDH8nuuv">雨夜 / 雾 / 红灯笼</span>
-        <span data-page-node-id="ZHf5hSJJrycbLqXjSZ6j0n">镜头设计</span><span data-page-node-id="91LpO6yZ04Ks9RygNZv871">氛围营造</span><span data-page-node-id="sTVrzC1s44qUTDehhUDwrp">UI</span><span data-page-node-id="Wllp2yul692aUaueBmaOOQ">游戏交互</span>
+      <div class="tags reveal d2" data-page-node-id="9kT7E6OQ6eEBU8ykQAaDlC">
+        <span data-page-node-id="GWz3IqueQx7sqptNcpy6D9">后室世界观</span><span data-page-node-id="fLwDUJL1usRHfzA45Zl96f">游戏画面</span><span data-page-node-id="C6LGwgpH2fAH8vRa3KHn7f">双层联动解谜</span>
+        <span data-page-node-id="r0M5kCRn8nuvLKGfmXh41q">水压机制</span><span data-page-node-id="auGy1twHgljknqkT2DcNed">HUD 设计</span><span data-page-node-id="EBcj5uzApMBEfEndZ8sN6e">UI</span><span data-page-node-id="4t3faDGx98QA9Z0i4BdoDU">游戏交互</span>
       </div>
     </div>
-    <dl class="p-meta reveal d3">
-      <div>
-        <dt>Role</dt>
-        <dd>独立完成 —— 世界观设定、界面叙事、场景与游戏交互</dd>
-      </div>
-      <div>
-        <dt>Tools</dt>
-        <dd>UE5 · Blueprint · Photoshop</dd>
-      </div>
-      <div>
-        <dt>Focus</dt>
-        <dd>界面即世界：以操作系统、论坛与档案拼合「402」的线索</dd>
-      </div>
+    <dl class="p-meta reveal d3" data-page-node-id="3inTP5IW3C4wwEZFzD1b9g">
+      <div data-page-node-id="oiTgqk2glciu8tBo2Cjzz2"><dt data-page-node-id="SKsdPtAqZ8M4tbkQ98er9S">Role</dt><dd data-page-node-id="KNQCyT1cK9QvBUNJNHGYPA">独立完成 —— 世界观设定、界面叙事、场景与游戏交互</dd></div>
+      <div data-page-node-id="QnHUL1vC761NeKGHV7kyfE"><dt data-page-node-id="XppPG8kI7RiSNABLWG7U0k">Tools</dt><dd data-page-node-id="eDqPnL2hEQu74PougvoUgl">Godot 4 · GDScript</dd></div>
+      <div data-page-node-id="PPQhha8Ek49xARE6LJ6geu"><dt data-page-node-id="LbziNVYguJklRBR7lQAgSU">Focus</dt><dd data-page-node-id="vjMXUVHX2iDG34LHHZdu31">双向咬合：水压锁阀 + 泵站供电，两层必须交替推进</dd></div>
     </dl>
-    <figure class="ph g-cover reveal" data-cap="第一章 · 灯笼长街 — 雨夜 / 雾 / 红灯笼" data-page-node-id="IZu5IDlXHjgVXLKJhuvrnr">
-      <img src="assets/game-street.jpg" alt="游戏《402》雨夜灯笼长街场景" loading="lazy" data-page-node-id="uHxaIIeYwrrZwtKGa6KQwS">
-      <span class="cap" data-page-node-id="yrzxsSuMLzb8ThstTUhLEb">第一章 · 灯笼长街</span>
+    <dl class="p-flow reveal d3">
+      <div><dt>项目概述</dt><dd>后室题材第一人称恐怖解谜游戏。针对恐怖游戏谜题普遍「单向推关、缺乏层次联动」的问题，把核心谜题拆到上下两层。</dd></div>
+      <div><dt>设计目标</dt><dd>让楼上池室与地下 B1 迷宫形成「双向咬合」：楼上开阀供水、楼下泵阀排水互为前提，玩家必须两层交替推进。</dd></div>
+      <div><dt>设计过程</dt><dd>水位档案定稿玩法 → Blender 制作阀门与管网资产 → Godot 搭建关卡与状态机 → 无头回归逐项验证水压、供电与结局触发。</dd></div>
+      <div><dt>技术实现</dt><dd>Godot 4 · GDScript · Blender 资产管线；自研水位 / 水压状态机与双端镜像 HUD。</dd></div>
+      <div><dt>最终成果</dt><dd>六阀贯通、整池 6 秒排空、池底舱门通电结局；实机截图与可运行工程。</dd></div>
+      <div><dt>个人贡献</dt><dd>独立完成：世界观、关卡机制设计、全部脚本（game.gd / pool_level.gd / b1_level.gd）与 HUD。</dd></div>
+    </dl>
+    <figure class="ph g-cover reveal" data-cap="池室大厅 · 双滑梯与满池水面 — 白昼光照">
+      <img src="assets/br-pool.jpg" alt="后室 9547 池室大厅双滑梯场景" loading="lazy">
+      <span class="cap">池室大厅 · 双滑梯</span>
     </figure>
-    <div class="g-grid" style="margin-top:14px" data-page-node-id="4AH0jh4uH6o0SjWWGUdVMU">
-      <figure class="ph span3 reveal" data-cap="复古操作系统 — 调查备案" data-page-node-id="dsdQgHGWLTXkWV8jiltKL7">
-        <img src="assets/game-os.png" alt="游戏《402》复古操作系统桌面" loading="lazy" data-page-node-id="y1IJi57gwCfMuX1hd5oU3l">
-        <span class="cap" data-page-node-id="sKa7wQhZhao7ckV3zwjOxY">叙事壳 · 2009 年的桌面</span>
+    <div class="g-grid" style="margin-top:14px">
+      <figure class="ph span3 reveal" data-cap="B1 迷宫走廊 — 手电照明与电量 HUD">
+        <img src="assets/br-corridor.png" alt="后室 9547 迷宫走廊场景" loading="lazy">
+        <span class="cap">B1 迷宫 · 手电与电量</span>
       </figure>
-      <figure class="ph span3 reveal d1" data-cap="夜行者灵异论坛 — 线索帖子与回复" data-page-node-id="85CyOqAhuftKiW0e5j2MYq">
-        <img src="assets/game-forum.png" alt="游戏《402》灵异论坛界面" loading="lazy" data-page-node-id="DrO6q3IIZVGG8VGAQGge1A">
-        <span class="cap" data-page-node-id="Kssk8NUsLCQVlM228sB9DZ">夜行者灵异论坛</span>
+      <figure class="ph span3 reveal d1" data-cap="进水阀手轮 — 红灯提示">
+        <img src="assets/br-valve.jpg" alt="后室 9547 进水阀手轮近景" loading="lazy">
+        <span class="cap">进水阀 · 手轮交互</span>
       </figure>
-      <figure class="ph span2 reveal d2" data-cap="调查档案 — 未解封的文件" data-page-node-id="GhEupYuxWiQiAnkCLi2v6X">
-        <img src="assets/game-archive.png" alt="游戏《402》调查档案界面" loading="lazy" data-page-node-id="C2nl1vTWCXRY3oXCssr6k7">
-        <span class="cap" data-page-node-id="luEH31VZiMYSbekiP8oNKh">调查档案</span>
+      <figure class="ph span3 reveal" data-cap="满水对照 — 排水前的池室">
+        <img src="assets/br-fullpool.png" alt="后室 9547 满水状态池室" loading="lazy">
+        <span class="cap">池室 · 满水状态</span>
       </figure>
-      <figure class="ph span2 reveal d3" data-cap="402 教室 — 夜" data-page-node-id="bBaNneLJYUnF1Bpa93uARG">
-        <img src="assets/game-room.jpg" alt="游戏《402》402 教室夜景" loading="lazy" data-page-node-id="VgzeB1RjjlCEU5uUcnPr36">
-        <span class="cap" data-page-node-id="qA2CDXAIlanjFQ48XZPnTb">402 · 夜</span>
-      </figure>
-      <figure class="ph span2 reveal d4" data-cap="第二章 · 古镇 — 章节探索地图" data-page-node-id="a4ZMeRs0eKbgIpjfUyjhT4">
-        <img src="assets/game-map.jpg" alt="游戏《402》古镇章节地图" loading="lazy" data-page-node-id="4egJvg6JsMDSoQExpYLahl">
-        <span class="cap" data-page-node-id="6ybKzg5dWb6IEbSMJx1Ato">第二章 · 古镇</span>
+      <figure class="ph span3 reveal d1" data-cap="恐怖走廊 — 手电与体力 HUD">
+        <img src="assets/br-horror.png" alt="后室 9547 恐怖走廊氛围" loading="lazy">
+        <span class="cap">恐怖层 · 手电氛围</span>
       </figure>
     </div>
   </section>
 
-  <!-- ========== 02 UE5 ========== -->
-  <section class="project" id="work-02" data-page-node-id="opvnQFPJg43xPBvRRfViS4">
-    <div class="p-top reveal" data-page-node-id="Yww7Da6AwP2v0hc5nWUbJr">
-      <div class="p-num" data-page-node-id="RbAlEBE2bzI4TKlUHRzHWU">02</div>
-      <div class="p-title" data-page-node-id="ZtTbf3hU288pwUwS4AvZiA">
-        <h3 data-page-node-id="tdWvS5zJoLRXXIyCl5OrHR">UE5 宜家产品展示</h3>
-        <span class="role" data-page-node-id="STNknQNc1JJnoufQOG58SQ">Interactive 3D Product Experience</span>
+  <!-- ========== 02 UE5 SPACE ========== -->
+  <section class="project" id="work-02" data-page-node-id="D9DQxPpk3gMfhcIF84CfEW">
+    <div class="p-top reveal" data-page-node-id="yS3XUa8q0t4Z2xb52Dma9s">
+      <div class="p-num" data-page-node-id="bKbAjUo86FHlph6AHuW3M8">02</div>
+      <div class="p-title" data-page-node-id="ymAa6sGL5wAzsZ3CCC94EN">
+        <h3 data-page-node-id="gC3CVLohbyxiOkzH7jI9LL">UE5 3D 空间展示 · 居室场景</h3>
+        <span class="role" data-page-node-id="InpFYO3geCg7utQ4twrvDd">Real-time 3D Space Showcase</span>
       </div>
     </div>
-    <div class="p-main" data-page-node-id="orCewMsCuB0F1OCjEr15ti">
-      <p class="p-desc reveal d1" data-page-node-id="YOinj5FDhKfIl8gtLtF246">
-        <span class="lead" data-page-node-id="CiR5QOeXBNLUBBkXaECZuK">从白模到成片：一间宜家风格的客厅。</span>
-        以 SketchUp 完成空间与产品建模，进入 UE5 搭建灯光与材质，关注真实光照、镜头语言与空间叙事，最终输出成片级画面——用 3D 场景证明产品，而不是描述产品。
+    <div class="p-main" data-page-node-id="HTcYVe0GYAqP8Uz8btxQPK">
+      <p class="p-desc reveal d1" data-page-node-id="ekcEFLAuBcacowgtdsxnXx">
+        <span class="lead" data-page-node-id="waDEwN5HLtUrEBRHUt0tcn">从 SketchUp 建模到 UE5 实时渲染的完整空间表现流程。</span>
+        以一间居室为对象：软装陈设、材质与灯光在引擎中逐步搭建，从白模到有空气感的最终画面，验证「产品级空间可视化」的完整管线。
       </p>
-      <div class="tags reveal d2" data-page-node-id="P9oVjEPC4yutRf406LhMhW">
-        <span data-page-node-id="TIiqEdRohMF2kfIho3wZr9">产品展示</span><span data-page-node-id="OboQlK5qlixG12vBp6RDH3">3D 场景</span><span data-page-node-id="DBlvXlz59BgyMSIepNBYNW">空间设计</span>
-        <span data-page-node-id="OU00xH5hSCqO4lSjUheVP5">UE5</span><span data-page-node-id="E0i5zT0OWSo4mkhEkEa3HG">灯光</span><span data-page-node-id="U2S4VRIZfqjttFzywj5jtA">用户体验</span>
+      <div class="tags reveal d2" data-page-node-id="ja2Agy1N5aA4eUyHI8lEVE">
+        <span data-page-node-id="vlUEM2x8QSVM0qVZwb6gP5">SketchUp 建模</span><span data-page-node-id="cmtxdi5LoZOYJVhPng6qAo">UE5 渲染</span><span data-page-node-id="XdHRlF8mRoSCMiHT2i7Q98">灯光</span><span data-page-node-id="Njl8Ty8q3BJ9na5nKdZZSP">材质</span><span data-page-node-id="KaNMhAy5yyTNmdWfQYvKe2">空间氛围</span>
       </div>
     </div>
-    <dl class="p-meta reveal d3">
-      <div>
-        <dt>Role</dt>
-        <dd>团队项目 —— 本人负责素材导入、灯光与细节优化</dd>
-      </div>
-      <div>
-        <dt>Tools</dt>
-        <dd>SketchUp · UE5（灯光 / 材质）</dd>
-      </div>
-      <div>
-        <dt>Focus</dt>
-        <dd>真实光照与空间叙事：让场景本身证明产品</dd>
-      </div>
+    <dl class="p-meta reveal d3" data-page-node-id="nRKAsy92mCkEjrMhArLxP9">
+      <div data-page-node-id="ElDMbVgb79IusEwStcG8LS"><dt data-page-node-id="FagzaE3MvhgjA34oLnpq7f">Role</dt><dd data-page-node-id="radp0FQE3VGmSFzJ37cRyC">团队项目 —— 本人负责素材导入、灯光与细节优化</dd></div>
+      <div data-page-node-id="jL94gIEdPFJuFoEf5vjiRR"><dt data-page-node-id="pL7rUzP7ESTR430LTSorqd">Tools</dt><dd data-page-node-id="OPMkCvQc78dI0O5LvPec2z">SketchUp · UE5 · Lumen</dd></div>
+      <div data-page-node-id="61wCjEszpo2hV7SEaoK0Td"><dt data-page-node-id="1CReu79eHpFFlEIg5eWfPq">Focus</dt><dd data-page-node-id="21ED0wAlEsTrpa2ZriAIqw">从白模到成片：灯光分层与材质细节的实时刻画</dd></div>
     </dl>
-    <figure class="ph g-cover reveal" data-cap="最终成片 — UE5 实时渲染输出" data-page-node-id="9HLohWkFDWfYErmnmKQkLR">
-      <img src="assets/ue-final.jpg" alt="UE5 实时渲染成片画面" loading="lazy" data-page-node-id="a7TVRJODQE5qz7UrMVSMEK">
-      <span class="cap" data-page-node-id="AM9ICBGQmiwf6pTM4RDFcD">成片 · Final Frame</span>
+    <dl class="p-flow reveal d3">
+      <div><dt>项目概述</dt><dd>居室空间的实时三维展示，解决静态效果图无法传递「空间空气感」的问题。</dd></div>
+      <div><dt>设计目标</dt><dd>在引擎里做到产品级空间可视化：灯光有层次、材质有细节、画面能直接当宣传图。</dd></div>
+      <div><dt>设计过程</dt><dd>SketchUp 白模 → 导入 UE5 → 材质与灯光分层调试 → Lumen 实时迭代构图与氛围。</dd></div>
+      <div><dt>技术实现</dt><dd>SketchUp 建模 · UE5 渲染 · Lumen 全局光照。</dd></div>
+      <div><dt>最终成果</dt><dd>最终渲染成片与引擎内实时漫游画面，覆盖白模到成片的完整流程记录。</dd></div>
+      <div><dt>个人贡献</dt><dd>团队项目中本人负责：素材导入、灯光与细节优化。</dd></div>
+    </dl>
+    <figure class="ph g-cover reveal" data-cap="最终渲染 — 居室空间 · 灯光与材质" data-page-node-id="8XNJzNTCgos2QnM6Vhd1zj">
+      <img src="assets/ue-room-render.jpg" alt="UE5 居室空间最终渲染" loading="lazy" data-page-node-id="nIMEFP7pIelK6DHT4aIzg8">
+      <span class="cap" data-page-node-id="1OiiUewU4WaTgrWKSG7e6p">最终渲染 · UE5</span>
     </figure>
-    <div class="g-grid steps" style="margin-top:14px" data-page-node-id="TlRiHPllfl6mOByaMsabjF">
-      <figure class="ph span3 reveal" data-cap="STEP 01 · SketchUp 建模 — 空间与产品白模" data-page-node-id="8BzTeV65F9pkcRXoZDyNAi">
-        <img src="assets/ue-model.png" alt="SketchUp 空间建模白模" loading="lazy" data-page-node-id="p70XZV0YhH1EVEsHPiHl1o">
-        <span class="cap" data-page-node-id="ryWka3CPc7O9s8BoDLG3fl">STEP 01 · SketchUp 建模</span>
+    <div class="g-grid" style="margin-top:14px" data-page-node-id="DFpMYMybOj5cIA4WKBonSw">
+      <figure class="ph span3 reveal" data-cap="引擎内实时画面 — 环境光与天空" data-page-node-id="P0tSh3d8P5lI7t8LcMW7JO">
+        <img src="assets/ue-room-realtime.png" alt="UE5 引擎内实时画面" loading="lazy" data-page-node-id="syRTg9ZGnCGENdxylPUQew">
+        <span class="cap" data-page-node-id="BLwBka7TceW0Wda2U9aRRW">引擎内实时画面</span>
       </figure>
-      <figure class="ph span3 reveal d1" data-cap="STEP 02 · UE5 渲染 — 灯光与材质" data-page-node-id="9CRF5wA39POKzwygVbnybM">
-        <img src="assets/ue-render.jpg" alt="UE5 引擎灯光渲染画面" loading="lazy" data-page-node-id="aauwG9oyiKrfDGch3vpOYw">
-        <span class="cap" data-page-node-id="HhOPkwLhYnInZQr7j7Qkt9">STEP 02 · UE5 渲染</span>
+      <figure class="ph span3 reveal d1" data-cap="SketchUp 建模阶段 — 空间白模与陈设" data-page-node-id="Hjwa78BrcJ3rDKVPRUzOC5">
+        <img src="assets/ue-room-sketch.png" alt="SketchUp 建模白模" loading="lazy" data-page-node-id="jHj6zBGDzGIFmfGx7XwnBZ">
+        <span class="cap" data-page-node-id="dW0eTV1SHJR9xZR9FdA5js">建模阶段 · SketchUp</span>
+      </figure>
+      <figure class="ph span3 reveal" data-cap="过程渲染 — 灯光调试" data-page-node-id="06mDomEbEWDrkVpi7EQKs0">
+        <img src="assets/ue-render.jpg" alt="UE5 灯光调试过程渲染" loading="lazy" data-page-node-id="3xfIBepZwzcHW6BQHc8GDo">
+        <span class="cap" data-page-node-id="EqGDetpBFsZGk3RobI0gIq">过程 · 灯光调试</span>
+      </figure>
+      <figure class="ph span3 reveal d1" data-cap="模型细节 — 软装陈设" data-page-node-id="sknuijtPdCUHHx6KeeE7mm">
+        <img src="assets/ue-model.png" alt="UE5 模型细节" loading="lazy" data-page-node-id="vIkyJIPpP0AHVBabCAXaYT">
+        <span class="cap" data-page-node-id="uyUBDP6CWgDZfUsm2BXWYe">细节 · 软装陈设</span>
       </figure>
     </div>
   </section>
 
-  <!-- ========== 03 CAR WEB ========== -->
-  <section class="project" id="work-03" data-page-node-id="MN4J4NEmEzbe0Dtvro2UC0">
-    <div class="p-top reveal" data-page-node-id="BsDSN49wWc1pYKh7PdhPIA">
-      <div class="p-num" data-page-node-id="LZ2XxcD1sRU5DH5Mt9aCJ0">03</div>
-      <div class="p-title" data-page-node-id="w22EtyzdK0RyCGEB0JomPB">
-        <h3 data-page-node-id="kogNzfnQwSZnXFndsSDvri">赛车网页 Centenario</h3>
-        <span class="role" data-page-node-id="32v5xwiFJGeM1NPk43pNI1">Interactive Automotive Web Experience</span>
+  <!-- ========== 03 WEB ========== -->
+  <section class="project" id="work-03" data-page-node-id="iWoOGEBiDPCGwmtnzatdLs">
+    <div class="p-top reveal" data-page-node-id="KfRQjM7ed5aXn0J2P4HqFU">
+      <div class="p-num" data-page-node-id="GRysQyPmC1npUYWOw91H49">03</div>
+      <div class="p-title" data-page-node-id="9L8zEbuWenhYQUDHPx7IVT">
+        <h3 data-page-node-id="weNb7bnd2sobcI5aDlcbVA">赛车网页 Centenario</h3>
+        <span class="role" data-page-node-id="OgqcvxXAx0qrHULDPJTUmx">Interactive Web Experience</span>
       </div>
     </div>
-    <div class="p-main" data-page-node-id="RssJ7YbnjBcAuvX06R3tLy">
-      <p class="p-desc reveal d1" data-page-node-id="2OFJxmmHPYQOPz9Al9YtKv">
-        <span class="lead" data-page-node-id="UV54RAQ8jMy1lSM6UXanX9">兰博基尼 Centenario 主题交互网页。</span>
-        点火仪式、遥测面板与在线配置器构成完整体验闭环——用信息层级、页面交互与动效转场，传达机械的速度感。
+    <div class="p-main" data-page-node-id="OGxQA7iGDzGqTBKCflauMf">
+      <p class="p-desc reveal d1" data-page-node-id="lFAl6I6aSh3EHEeoucGAl6">
+        <span class="lead" data-page-node-id="6xcHjIkWtBTVGGqamD7ZgZ">以 Lamborghini Centenario 为主题的单页交互网站。</span>
+        纯 HTML / CSS / JavaScript 实现：滚动叙事、分区展示车型故事，配置器页面支持在线定制配色与细节，验证前端交互与视觉表达的完整闭环。
       </p>
-      <div class="tags reveal d2" data-page-node-id="Zp7xneQKcQEhcvSztvO0Tp">
-        <span data-page-node-id="1PJ2pG27lkxPdFJKcDutJU">UI 设计</span><span data-page-node-id="DxdlFJP0coplDSYfXRBkCp">网页视觉</span><span data-page-node-id="oUYrPtcCiQet0WKbWkM9kO">信息层级</span>
-        <span data-page-node-id="225R3QRobunPKnNKkyVvTB">页面交互</span><span data-page-node-id="Xc74VhK3aKy2jnMba1AlZJ">动效 / 转场</span>
+      <div class="tags reveal d2" data-page-node-id="Iea0GhoIDvZW3pXEtuSrwP">
+        <span data-page-node-id="8GBvQHCks7p35WzDKjCsMF">HTML / CSS / JS</span><span data-page-node-id="A84N2bldaAvjP8iZSELUHD">滚动叙事</span><span data-page-node-id="EIbwqiCOaMYTfhKj8i1tqh">在线配置器</span><span data-page-node-id="6i862an99EhM5Pjc0yat6i">视觉设计</span>
       </div>
     </div>
-    <dl class="p-meta reveal d3">
-      <div>
-        <dt>Role</dt>
-        <dd>独立完成 —— 信息架构、视觉与页面交互实现</dd>
-      </div>
-      <div>
-        <dt>Tools</dt>
-        <dd>HTML / CSS / JavaScript</dd>
-      </div>
-      <div>
-        <dt>Focus</dt>
-        <dd>信息层级与动效转场：用界面传递机械的速度感</dd>
-      </div>
+    <dl class="p-meta reveal d3" data-page-node-id="5G7mQvECrcZhXMmHvs8FiH">
+      <div data-page-node-id="elufKwYEY3qZYpJraUbByK"><dt data-page-node-id="r9E50EMUsSHPCVXw2l9Lvb">Role</dt><dd data-page-node-id="xchYElCNCa6g4EWeMwvFrt">独立完成 —— 视觉设计、前端开发与交互实现</dd></div>
+      <div data-page-node-id="DLGudb8BqHDFvhcXbmFtqS"><dt data-page-node-id="6jqBmFGIBCtat8vd9Irgxj">Tools</dt><dd data-page-node-id="oGSEiHM96Z0lWIqfVOfsYV">HTML · CSS · JavaScript</dd></div>
+      <div data-page-node-id="oTCDVLRoZe0XtayXUBqBoE"><dt data-page-node-id="GIbqNP20T1EomW5L1oCQJr">Focus</dt><dd data-page-node-id="uXJEdLwUXzAQu5oAHSq2Qo">速度感与秩序感：大图滚动叙事 + 可交互配置器</dd></div>
     </dl>
-    <figure class="ph g-cover reveal" data-cap="首页 — 点火仪式与遥测面板" data-page-node-id="xe2vuAsIqTJCd7LsHhnsOz">
-      <img src="assets/car-home.jpg" alt="赛车网页首页，兰博基尼 Centenario" loading="lazy" data-page-node-id="yuKgNGFnd2CBDrRGS2MxUu">
-      <span class="cap" data-page-node-id="gCUxX0bbkUoq9AcVQu2cBk">首页 · Ignition</span>
+    <dl class="p-flow reveal d3">
+      <div><dt>项目概述</dt><dd>以 Lamborghini Centenario 为主题的单页交互网站，解决「车型介绍页只有图文、没有体验」的问题。</dd></div>
+      <div><dt>设计目标</dt><dd>用大图滚动叙事传递速度感，并让访客能亲手操作在线配置器完成定制。</dd></div>
+      <div><dt>设计过程</dt><dd>视觉风格定位 → 页面结构规划 → 滚动叙事脚本开发 → 配置器交互实现 → 多端验证。</dd></div>
+      <div><dt>技术实现</dt><dd>HTML · CSS · JavaScript，无框架纯手写，零依赖部署。</dd></div>
+      <div><dt>最终成果</dt><dd>首页滚动叙事与可交互在线配置器的完整成品。</dd></div>
+      <div><dt>个人贡献</dt><dd>独立完成：视觉设计、前端开发与全部交互实现。</dd></div>
+    </dl>
+    <figure class="ph g-cover reveal" data-cap="Centenario 首页 — 大图滚动叙事" data-page-node-id="FakgzMjN2aWIBkyESI6YEC">
+      <img src="assets/cent-home.png" alt="Centenario 网站首页" loading="lazy" data-page-node-id="7iEvyYPxCtDDk5kEdGuT7O">
+      <span class="cap" data-page-node-id="BUI2m58Xy26pk5jsRnVoEh">首页 · 滚动叙事</span>
     </figure>
-    <div class="g-grid" style="margin-top:14px" data-page-node-id="yLzoosB7GQVpbMjWWDB14U">
-      <figure class="ph span3 reveal" data-cap="在线配置器 — 车漆 / 工艺 / 下车身" data-page-node-id="xtNLDGy2hndPwySWxmA4Cs">
-        <img src="assets/car-config.jpg" alt="赛车网页在线配置器" loading="lazy" data-page-node-id="iE4ISOTh4Cz6HYy6bGkjNu">
-        <span class="cap" data-page-node-id="9nJdyKL8ASP6lz1McEdjUX">在线配置器</span>
+    <div class="g-grid" style="margin-top:14px" data-page-node-id="XY0P0EGZob6NRQV9fwDQmq">
+      <figure class="ph span3 reveal" data-cap="在线配置器 — 配色与细节定制" data-page-node-id="bpxqFWgkHSqCyNV77lqKyX">
+        <img src="assets/cent-config.png" alt="Centenario 在线配置器" loading="lazy" data-page-node-id="NhGLyevA352mjdWA6InYhQ">
+        <span class="cap" data-page-node-id="qYOwAygBl8xJnz3XlQqPDs">在线配置器</span>
       </figure>
-      <figure class="ph span3 reveal d1" data-cap="行驶状态 — 遥测数据实时更新" data-page-node-id="hL2pM43DPZ6dAHKxa71NLc">
-        <img src="assets/car-run.jpg" alt="赛车网页行驶状态遥测面板" loading="lazy" data-page-node-id="FY2552NA76CoFoNa9yvtrD">
-        <span class="cap" data-page-node-id="AkarRVecFv0EoUPtYLiEBz">行驶 · Telemetry</span>
+      <figure class="ph span3 reveal d1" data-cap="运行展示页面" data-page-node-id="G7zYCu4OFTwVhEGTJMaJnF">
+        <img src="assets/cent-run.png" alt="Centenario 运行展示页" loading="lazy" data-page-node-id="yG7waaUGF6G7vchXB2IM5L">
+        <span class="cap" data-page-node-id="IWve9JcodHWNReJaBGBABx">展示页 · 行驶动态</span>
       </figure>
+    </div>
+  </section>
+
+  <!-- ================= ABOUT ================= -->
+  <section class="about" id="about" data-page-node-id="ITcOKk90GPzKXLd1N5OoHc">
+    <p class="kicker reveal" data-page-node-id="LCZ5sRYb3jSRdv0g0Co6s5">ABOUT</p>
+    <h2 class="reveal d1" data-page-node-id="b2e1aphGku1SYcyMyA7n3X">教育 · 技能 · 获奖</h2>
+    <p class="about-lead reveal d2" data-page-node-id="b6LNXydTXVrpSxzdm2l4iD">数字媒体艺术专业在读，长期参与校企课题与设计竞赛实践，持续探索<b data-page-node-id="dg2PvpgjXbX0BPOiRTV0Qp">实时 3D、游戏叙事与网页交互</b>的交叉表达。</p>
+    <div class="about-grid" data-page-node-id="h5j89eWMUeuoPiVDnroKVc">
+      <div class="card reveal" data-page-node-id="NRBKjrbbn7VBAay6m4vshu">
+        <p class="kicker" data-page-node-id="TCsHvqQqMAcYya5W9FEn1A">EDUCATION / 教育经历</p>
+        <p class="edu-school" data-page-node-id="bgkkRH3Xu7aBMbgChkWKZP">西安欧亚学院 · 数字媒体艺术</p>
+        <p class="edu-time" data-page-node-id="3K8seeeQWzpGU08J2ek6OX">2024.9 — 2028.6（预计）</p>
+        <p class="edu-note" data-page-node-id="TPGHGRxpH1XAczGtLoN8Di">课程方向覆盖产品设计、数字影像、三维表现与交互设计，长期参与校企课题与设计竞赛实践。</p>
+      </div>
+      <div class="card reveal d1" data-page-node-id="5rM0lbih5iMX91GSe0UQki">
+        <p class="kicker" data-page-node-id="QCBGa8NNZy8gcrGRDMZOXv">SKILLS / 专业能力</p>
+        <div class="skill-group" data-page-node-id="Tx1BsBOHMR6QMi0XvOQJFS">
+          <h4 data-page-node-id="qBStjmrgFm71GUwYolheBu">AI / AIGC</h4>
+          <div class="chips" data-page-node-id="n9KCSDCEjhvLomEZiNA29n"><span data-page-node-id="9C7xlbak8IUrUBFJmb1xmj">AI / AIGC</span><span data-page-node-id="9QTFh06SJAaTcGY4DYLQ5N">Prompt</span><span data-page-node-id="oLy8vEe3h1Kr7r3PxiFjfW">AI 产品视觉生成</span><span data-page-node-id="ykJlyWY2gkVFW64RJMpLCH">AIGC 工作流</span></div>
+        </div>
+        <div class="skill-group" data-page-node-id="EOUaNfplQPl4LW8T7TKxnW">
+          <h4 data-page-node-id="vtZ9EL745M3vbK7ipbKEDN">Product / Design</h4>
+          <div class="chips" data-page-node-id="4cO3kr0ovPAoeuAyqMyr7F"><span data-page-node-id="rQAnqbuAmRK5i77eQ6SDPJ">产品设计</span><span data-page-node-id="ozDWDgVTNDwzBeT1ZRgBq7">用户需求分析</span><span data-page-node-id="xiC45EJ8claqYyzFK0cDsG">产品功能拆解</span><span data-page-node-id="9KLi28ByknHcNRHEzmfo7C">产品视觉设计</span></div>
+        </div>
+        <div class="skill-group" data-page-node-id="jaKsksItj0yrKoUTGt1elQ">
+          <h4 data-page-node-id="amWuco8J3AjNhrKyrkD4l4">Software</h4>
+          <div class="chips" data-page-node-id="2Gq1OfzamL31sR2KwuRnkF"><span data-page-node-id="glRhUOsCIFWS6MFFzeuKlG">UE5</span><span data-page-node-id="wdEyFtwJvfu6xWSAuT1oH7">Maya</span><span data-page-node-id="A989h7O3dXsHekg3CX3akL">Blender</span><span data-page-node-id="SjwF4TQrkzktz7evXbsu5c">Rhino</span><span data-page-node-id="Kc6YWDEMAdPSmud4BxUixQ">Three.js</span></div>
+        </div>
+      </div>
+      <div class="card reveal d2" data-page-node-id="TkJF2Ayv51LTWFlRoEC2pu">
+        <p class="kicker" data-page-node-id="HwFW1075rpO4Iod92zBNNo">AWARDS / 获奖</p>
+        <ul class="awards" data-page-node-id="4vOmJ8bLWDtxaXLcov5QL4">
+          <li data-page-node-id="FD4T5hDqyeRW2FE9gWtHsl"><span class="no" data-page-node-id="MJtRoLlypRj1kTwiFN1RAd">A-01</span><span class="name" data-page-node-id="cBvv5hgnnZdcOOTdgpwWQB">第五届 ICAD 国际青年设计大赛<span class="prize" data-page-node-id="RNGxE9SWYj4Sp45xu73RL0">铜奖</span></span></li>
+          <li data-page-node-id="CjDFKpcJxqgzYEUK43HeNt"><span class="no" data-page-node-id="4DWW6mF6tZrBtaUYGwH3LL">A-02</span><span class="name" data-page-node-id="z7isBPmYGAnZJZEOJ9SHTK">第八届 EPACC 国家环保设计大赛<span class="prize" data-page-node-id="KoUDfTtmqFcaLelSDqh5Ml">优秀奖</span></span></li>
+          <li><span class="no">A-03</span><span class="name">FORCE&amp;Fied 超感线<span class="prize">最佳动态奖</span></span></li>
+        </ul>
+      </div>
     </div>
   </section>
 </main>
 
-<!-- ================= ABOUT ================= -->
-<section class="about" id="about" data-page-node-id="zhPGqrFL1akyJ2vTVHLpnq">
-  <div class="wrap" data-page-node-id="AX1R5AZg4q9wpIjkVCUpWn">
-    <p class="kicker reveal" data-page-node-id="0uJF8JZsXPETTtsYJX8Xm6">ABOUT / 关于</p>
-    <h2 class="reveal d1" data-page-node-id="NLa1NpeCFxMs70I4jUgjq1">教育 · 技能 · 获奖</h2>
-    <p class="about-lead reveal d1">我是<b>董昱航</b>，西安欧亚学院数字媒体艺术专业在读学生。关注数字体验设计，习惯从用户视角拆解需求，再用 3D 空间、界面与游戏化的方式把想法做成可被触碰的体验——目前主攻游戏体验、3D 空间与 Web 交互三类媒介。</p>
-    <div class="about-grid" data-page-node-id="VePUJZ3sRtro3EEGdylSEw">
-      <div class="card reveal" data-page-node-id="XcQOLPQU4sSSvJb3HATtXS">
-        <p class="kicker" data-page-node-id="KBZezMfzVpzCwHsIFTmQwn">EDUCATION / 教育经历</p>
-        <p class="edu-school" data-page-node-id="zD0ctAsVE7OpapcZ2RdrSv">西安欧亚学院<br data-page-node-id="cEkRzAsKFWkXBeHGqap9EE">数字媒体艺术</p>
-        <p class="edu-time" data-page-node-id="ti1dFeXSD8uSSvPOxC8gfM">2024.9 — 2028.6（预计）</p>
-        <p class="edu-note" data-page-node-id="yanFECAVVhdoWAgC4JpiYl">课程方向覆盖产品设计、数字影像、三维表现与交互设计，长期参与校企课题与设计竞赛实践。</p>
+<!-- ================= CONTACT ================= -->
+<footer id="contact" data-page-node-id="5B0m5A8Yfjy5N4oDZzJRL4">
+  <div class="contact wrap" data-page-node-id="hTj4g0lYEBmD6bCdOluwzM">
+    <p class="kicker reveal" data-page-node-id="EHoQhlDAvaLp2Fo9lc7Sn6">CONTACT / 联系</p>
+    <h2 class="reveal d1" data-page-node-id="lwc7mUB7t5su45TbncUrpf">一起做点<br data-page-node-id="h5Ba50u4l4cvujd79VGe89">有意思的东西。</h2>
+    <p class="ty-line reveal d2" data-page-node-id="seWAs07jaYFz5cGNHJcGGo">THANK YOU FOR SCROLLING THIS FAR —</p>
+    <div class="contact-grid reveal d3" data-page-node-id="vX9AcQxaPYcZXjENuuBeyG">
+      <div class="contact-cell" data-page-node-id="UU3d1vnWl58YfNVGtcXtmg">
+        <span class="k" data-page-node-id="v6NhP4C89tYeK06qqlsGwS">Phone / 电话</span>
+        <a class="v" href="tel:18909172820" data-page-node-id="AP58beGlp8G90EXGShSZSp">18909172820</a>
       </div>
-      <div class="card reveal d1" data-page-node-id="Wysp0W41jOAMMyP2KsWB7U">
-        <p class="kicker" data-page-node-id="gLsQZdirQAAuhBCqOF9btm">SKILLS / 专业能力</p>
-        <div class="skill-group" data-page-node-id="pZ4FtL9OZCI6VM0VTVB1JD">
-          <h4 data-page-node-id="rUJlcCnC1WxcYybkCrSBj8">AI / AIGC</h4>
-          <div class="chips" data-page-node-id="GNCS1pOvPTgKDJF4BOWvmr"><span data-page-node-id="ToozATzf7QjzYSZ4sQoTmW">AI / AIGC</span><span data-page-node-id="GPmkMKgW0Hjpxyq1hDn572">Prompt</span><span data-page-node-id="SISBdpNQsU60Pgvtj8q4I1">AI 产品视觉生成</span><span data-page-node-id="qopoAzG6EXMDYKygPhWENO">AIGC 工作流</span></div>
-        </div>
-        <div class="skill-group" data-page-node-id="8uhA1rqBgK7zNFv4o87s2t">
-          <h4 data-page-node-id="To3DacOk1Km2dznePJljnx">Product / Design</h4>
-          <div class="chips" data-page-node-id="829iTHkLg2TGH5HyYZ7D7B"><span data-page-node-id="jUTK19wjZaqeFWWpIWlqrL">产品设计</span><span data-page-node-id="eD6R5X1KENw5GNdCBiHl8l">用户需求分析</span><span data-page-node-id="dsxS0yeyODCEqoYxJNEebB">产品功能拆解</span><span data-page-node-id="qiglOD9vcN3CGZYH2dx84Z">产品视觉设计</span></div>
-        </div>
-        <div class="skill-group" data-page-node-id="wBqfbxkgkGtfDtGI6XzUCk">
-          <h4 data-page-node-id="qHSmI9B9QXBKHHzVPe8hO2">Software</h4>
-          <div class="chips" data-page-node-id="SjdeJ0AMPVjulf2KNjoqsC"><span data-page-node-id="ss8st9JhbGyPYtvQtoHMcr">UE5</span><span data-page-node-id="ZK8w0FcbIqhNJgaNUGFAjD">Maya</span><span data-page-node-id="WHdtoB1dxskZgFdhM3mSRk">Blender</span><span data-page-node-id="kD4yaYLyAKcWL53wPxmPyy">Rhino</span><span data-page-node-id="Sq895qelIhhnaNf8VSCmMZ">Three.js</span></div>
-        </div>
+      <div class="contact-cell" data-page-node-id="ZA5HWBfWxFEfd6KDdsHiJn">
+        <span class="k" data-page-node-id="tRvi8kPXhFf4AOdzjM8LBi">Email / 邮箱</span>
+        <a class="v" href="mailto:1650156979@qq.com" data-page-node-id="HFjTbDzTTTGbVmVazvEnco">1650156979@qq.com</a>
       </div>
-      <div class="card reveal d2" data-page-node-id="Fc0huoYrNQWVHCwWEfIY8C">
-        <p class="kicker" data-page-node-id="L60q1pC2sBmIBzSLOGzdAi">AWARDS / 获奖情况</p>
-        <ul class="awards" data-page-node-id="PkaxAXU12mehhZJDEV21ew">
-          <li data-page-node-id="biVYqTSkWe9MPwEDiMhFtW"><span class="no" data-page-node-id="Bf4h2hSr2gFum9Fcsngdie">01</span><span class="name" data-page-node-id="hKIPqFBdqzDLianSFgYNaQ">第五届 ICAD 国际青年设计大赛<span class="prize" data-page-node-id="k7A1gn0Qj9rCv6kcK8GuFo">· 铜奖</span></span></li>
-          <li data-page-node-id="aYZAD98jJqAViB1Y1TGSOm"><span class="no" data-page-node-id="Yq6uq9Cabvv672ksEsiAW5">02</span><span class="name" data-page-node-id="0omukC6RBUzTj2GegUdGdy">第八届 EPACC 国家环保设计大赛<span class="prize" data-page-node-id="m9rdq46HQh7ZeBy5CpnkPj">· 优秀奖</span></span></li>
-          <li data-page-node-id="sKxQmvFFC30KgwbudHqQAW"><span class="no" data-page-node-id="k5I4Gion0oDIknQOILNJOT">03</span><span class="name" data-page-node-id="OyhvgiG1jO79mPIYXDLrM8">FORCE&amp;Fied 超感线<span class="prize" data-page-node-id="IvHi7fI0gnPWrNuvNrMwdv">· 最佳动态奖</span></span></li>
-        </ul>
+      <div class="contact-cell" data-page-node-id="APmF7m12ZZAUA9DmKHR9cN">
+        <span class="k" data-page-node-id="bbpQ7RjDp0SigftynfhzNe">School / 院校</span>
+        <span class="v" data-page-node-id="rJsfZaE2rjWOPbJWk1FM23">西安欧亚学院 · 数字媒体艺术</span>
       </div>
     </div>
-  </div>
-</section>
-
-<!-- ================= FOOTER ================= -->
-<footer id="contact" data-page-node-id="akQsOBwIUrEs7kAHyO11hm">
-  <div class="wrap contact" data-page-node-id="k3bDPow50hf5Z5VvHsasBe">
-    <p class="kicker reveal" data-page-node-id="7zDEra53gs1JDQj53OJ46M">CONTACT / 联系</p>
-    <h2 class="reveal d1" data-page-node-id="jn6jtZCsObAc0yJdCX8QYW">感谢观看</h2>
-    <p class="ty-line reveal d2">THANK YOU · LET'S CREATE SOMETHING IMMERSIVE</p>
-    <div class="contact-grid reveal d2" data-page-node-id="C5g8D9TI25TrXbslRFzQXB">
-      <div class="contact-cell" data-page-node-id="W8j3HRaH121OrjmbSmjjlC">
-        <span class="k" data-page-node-id="PXuls097xJIhbWbM3iAffS">院校 / School</span>
-        <span class="v" data-page-node-id="uDwy4TRVDtyHeG3BaQer83">西安欧亚学院 · 数字媒体艺术</span>
-      </div>
-      <div class="contact-cell" data-page-node-id="zEphF1srYn5gX7Cwv2tL93">
-        <span class="k" data-page-node-id="vEk7iRodbug82Q1tN6He5B">邮箱 / Mail</span>
-        <a class="v" href="mailto:1650156979@qq.com" data-page-node-id="J5F1OQoQgMyYBLiB6Kq8PP">1650156979@qq.com</a>
-      </div>
+    <div class="colophon" data-page-node-id="dMeM8LIGTNb1CQ7WbCETYE">
+      <span data-page-node-id="OvgFetd0QEnksvkwmpXZbz">© 2026 董昱航 · PORTFOLIO 2.0</span>
+      <span data-page-node-id="Wg7moVhFNyJyPyK3AIUZRI">页面文字与图片未经许可不得转载</span>
     </div>
-  </div>
-  <div class="wrap colophon" data-page-node-id="9LiMl7AqebLqc6tHP6tjXi">
-    <span data-page-node-id="f7CnGPJidHSVFOaqAcoqaj">© <span id="year" data-page-node-id="OXGJQ2HKmYNILgD1Urq9FP">2026</span> 董昱航 · 数字体验设计作品集</span>
-    <span data-page-node-id="kxvrPqxBCT50SKalrHFDxo">3D · INTERACTION · GAME</span>
   </div>
 </footer>
 
 <!-- lightbox -->
-<div class="lb" id="lb" aria-hidden="true" data-page-node-id="vK6Ap7PvKx5XtQZkCGT0jp">
-  <button class="lb-close" id="lbClose" data-page-node-id="s3BUcJ6vrJM5wCxYD3GoIb">CLOSE ×</button>
-  <img id="lbImg" src="" alt="" data-page-node-id="D06sngmi2ATHJm0881Skjl">
-  <p class="lb-cap" id="lbCap" data-page-node-id="H1qjHgIybko94uUUBQxpyO"></p>
+<div class="lb" id="lb" data-page-node-id="Y4X626o9xp6QaYUUh3Rj4S">
+  <button class="lb-close" id="lbClose" data-page-node-id="I8N0HbJ0C4C0jGXdRY5A32">CLOSE ✕</button>
+  <img id="lbImg" src="" alt="" data-page-node-id="GLDT04uODBBqgdNQwHaFwb">
+  <p class="lb-cap" id="lbCap" data-page-node-id="ejH7DrhQ9AZa8CzINYwBtd"></p>
 </div>
 
 <script>
-  // year
-  document.getElementById('year').textContent = new Date().getFullYear();
+  // progress bar
+  const prog=document.getElementById('progress');
+  addEventListener('scroll',()=>{
+    const h=document.documentElement;
+    prog.style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%';
+  },{passive:true});
 
-  // scroll progress
-  const bar = document.getElementById('progress');
-  addEventListener('scroll', () => {
-    const h = document.documentElement;
-    bar.style.width = (h.scrollTop / (h.scrollHeight - h.clientHeight) * 100) + '%';
-  }, {passive:true});
-
-  // reveal on scroll
-  const io = new IntersectionObserver(es => {
-    es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
-  }, {threshold:.12, rootMargin:'0px 0px -6% 0px'});
-  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+  // reveal
+  const io=new IntersectionObserver(es=>es.forEach(e=>{
+    if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}
+  }),{threshold:.12});
+  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
 
   // lightbox
-  const lb = document.getElementById('lb'), lbImg = document.getElementById('lbImg'), lbCap = document.getElementById('lbCap');
-  document.querySelectorAll('.ph').forEach(fig => {
-    fig.addEventListener('click', () => {
-      const img = fig.querySelector('img');
-      lbImg.src = img.src; lbImg.alt = img.alt;
-      lbCap.textContent = fig.dataset.cap || '';
-      lb.classList.add('on'); document.body.style.overflow = 'hidden';
-    });
-  });
-  function closeLb(){ lb.classList.remove('on'); document.body.style.overflow = ''; }
-  document.getElementById('lbClose').addEventListener('click', closeLb);
-  lb.addEventListener('click', e => { if (e.target === lb) closeLb(); });
-  addEventListener('keydown', e => { if (e.key === 'Escape') closeLb(); });
+  const lb=document.getElementById('lb'),lbImg=document.getElementById('lbImg'),lbCap=document.getElementById('lbCap');
+  document.querySelectorAll('.ph').forEach(ph=>ph.addEventListener('click',()=>{
+    lbImg.src=ph.querySelector('img').src;
+    lbCap.textContent=ph.dataset.cap||'';
+    lb.classList.add('on');
+  }));
+  document.getElementById('lbClose').onclick=()=>lb.classList.remove('on');
+  lb.addEventListener('click',e=>{if(e.target===lb)lb.classList.remove('on')});
+  addEventListener('keydown',e=>{if(e.key==='Escape')lb.classList.remove('on')});
 </script>
 </body>
 </html>
